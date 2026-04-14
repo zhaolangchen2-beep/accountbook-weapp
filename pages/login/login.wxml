@@ -1,0 +1,41 @@
+<view class="container">
+  <view class="logo-area">
+    <text class="logo-icon">💰</text>
+    <text class="logo-title">AccountBook</text>
+    <text class="logo-sub">家庭智能记账</text>
+  </view>
+
+  <view class="feature-list">
+    <view class="feature-item">
+      <text class="feat-icon">📷</text>
+      <view class="feat-text">
+        <text class="feat-title">拍照即记账</text>
+        <text class="feat-desc">支持小票、支付截图</text>
+      </view>
+    </view>
+    <view class="feature-item">
+      <text class="feat-icon">🤖</text>
+      <view class="feat-text">
+        <text class="feat-title">AI 自动识别</text>
+        <text class="feat-desc">金额、商户一键提取</text>
+      </view>
+    </view>
+    <view class="feature-item">
+      <text class="feat-icon">👨‍👩‍👧</text>
+      <view class="feat-text">
+        <text class="feat-title">家庭共享</text>
+        <text class="feat-desc">一起看家庭月报</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="btn-area">
+    <button class="btn-wx" bindtap="onWxLogin" loading="{{loading}}" disabled="{{loading}}">
+      微信一键登录
+    </button>
+    <!-- 开发环境按钮，上线前删除 -->
+    <button class="btn-dev" bindtap="onDevLogin">
+      开发模式登录
+    </button>
+  </view>
+</view>

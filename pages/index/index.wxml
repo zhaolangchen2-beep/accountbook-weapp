@@ -1,0 +1,70 @@
+<view class="page">
+
+  <!-- 月份统计头部 -->
+  <view class="header">
+    <view class="month-nav">
+      <view class="nav-arrow" bindtap="onPrevMonth">‹</view>
+      <text class="month-label">{{monthLabel}}</text>
+      <view class="nav-arrow" bindtap="onNextMonth">›</view>
+    </view>
+    <view class="total-area">
+      <text class="total-label">本月支出</text>
+      <text class="total-amount">{{monthTotal}}</text>
+    </view>
+  </view>
+
+  <!-- 账单列表 -->
+  <scroll-view class="list" scroll-y enable-flex>
+    <block wx:if="{{loading}}">
+      <view class="empty-state">
+        <text class="empty-icon">⏳</text>
+        <text class="empty-text">加载中...</text>
+      </view>
+    </block>
+
+    <block wx:elif="{{groupedEntries.length === 0}}">
+      <view class="empty-state">
+        <text class="empty-icon">📭</text>
+        <text class="empty-text">本月还没有账单</text>
+        <text class="empty-sub">点击右下角 + 记录第一笔</text>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view wx:for="{{groupedEntries}}" wx:key="date" class="date-group">
+        <!-- 日期行 -->
+        <view class="date-row">
+          <text class="date-label">{{item.label}}</text>
+          <text class="date-total">{{item.dayTotal}}</text>
+        </view>
+
+        <!-- 该日账单 -->
+        <view class="card entries-card">
+          <view
+            wx:for="{{item.items}}"
+            wx:key="id"
+            wx:for-item="entry"
+            class="entry-item"
+            bindtap="onEntryTap"
+            data-id="{{entry.id}}"
+          >
+            <view class="entry-left">
+              <text class="entry-category">{{entry.categoryLabel}}</text>
+              <text class="entry-merchant">{{entry.merchant || entry.note || '未知商户'}}</text>
+            </view>
+            <view class="entry-right">
+              <text class="entry-amount">{{entry.amountLabel}}</text>
+              <text class="entry-delete" catchtap="onEntryDelete" data-id="{{entry.id}}">删除</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+  </scroll-view>
+
+  <!-- 右下角记账按钮 -->
+  <view class="fab" bindtap="onAddEntry">
+    <text class="fab-icon">+</text>
+  </view>
+
+</view>

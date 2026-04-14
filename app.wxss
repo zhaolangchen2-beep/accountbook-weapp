@@ -1,0 +1,72 @@
+/* 全局样式变量 & 基础重置 */
+page {
+  background-color: #F5F5F5;
+  font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  font-size: 28rpx;
+  color: #1A1A1A;
+  box-sizing: border-box;
+}
+
+/* ── 颜色变量（通过 CSS var 引用）── */
+/* primary: #1A6B3C  secondary: #2E9E5B  accent-bg: #F0F9F4 */
+
+.card {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin: 20rpx 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+}
+
+.btn-primary {
+  background: #1A6B3C;
+  color: #FFFFFF;
+  border-radius: 50rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  padding: 24rpx 0;
+  text-align: center;
+  border: none;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: #1A6B3C;
+  border: 2rpx solid #1A6B3C;
+  border-radius: 50rpx;
+  font-size: 30rpx;
+  padding: 22rpx 0;
+  text-align: center;
+}
+
+.amount {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.amount-small {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+}
+
+.muted {
+  color: #999999;
+  font-size: 24rpx;
+}
+
+.tag {
+  display: inline-block;
+  padding: 6rpx 18rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  background: #F0F9F4;
+  color: #2E9E5B;
+}
+
+.divider {
+  height: 1rpx;
+  background: #F0F0F0;
+  margin: 0 24rpx;
+}

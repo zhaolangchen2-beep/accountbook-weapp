@@ -1,0 +1,76 @@
+<view class="page">
+
+  <!-- 月份导航 -->
+  <view class="header">
+    <view class="month-nav">
+      <view class="nav-arrow" bindtap="onPrevMonth">‹</view>
+      <text class="month-label">{{monthLabel}} 报告</text>
+      <view class="nav-arrow" bindtap="onNextMonth">›</view>
+    </view>
+  </view>
+
+  <!-- 个人 / 家庭切换 -->
+  <view class="scope-tabs">
+    <view class="scope-tab {{scope==='personal'?'active':''}}" bindtap="onScopeChange" data-scope="personal">个人</view>
+    <view class="scope-tab {{scope==='family'?'active':''}}" bindtap="onScopeChange" data-scope="family">家庭</view>
+  </view>
+
+  <!-- 总览卡片 -->
+  <view class="card summary-card">
+    <view class="summary-row">
+      <view class="summary-item">
+        <text class="summary-val">{{total}}</text>
+        <text class="summary-name">本月支出</text>
+      </view>
+      <view class="summary-divider" />
+      <view class="summary-item">
+        <text class="summary-val">{{prevTotal}}</text>
+        <text class="summary-name">上月支出</text>
+      </view>
+      <view class="summary-divider" />
+      <view class="summary-item">
+        <text class="summary-val {{growthRate > 0 ? 'up' : 'down'}}">
+          {{growthRate === null ? '—' : (growthRate > 0 ? '+' : '') + growthRate + '%'}}
+        </text>
+        <text class="summary-name">环比</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 饼图 + 分类列表 -->
+  <view class="card chart-card">
+    <text class="card-title">分类占比</text>
+    <block wx:if="{{categories.length > 0}}">
+      <canvas type="2d" id="pieCanvas" class="pie-canvas" />
+      <view class="legend-list">
+        <view wx:for="{{categories}}" wx:key="key" class="legend-item">
+          <view class="legend-dot" style="background: {{item.color}}" />
+          <text class="legend-label">{{item.label}}</text>
+          <text class="legend-pct">{{item.pct}}%</text>
+          <text class="legend-amt">{{item.amount}}</text>
+        </view>
+      </view>
+    </block>
+    <block wx:else>
+      <view class="empty-chart">
+        <text class="empty-icon">📊</text>
+        <text class="empty-text">本月暂无支出数据</text>
+      </view>
+    </block>
+  </view>
+
+  <!-- Top 5 单笔 -->
+  <block wx:if="{{topEntries.length > 0}}">
+    <view class="card top-card">
+      <text class="card-title">最大单笔 Top 5</text>
+      <view wx:for="{{topEntries}}" wx:key="id" class="top-item">
+        <view class="top-left">
+          <text class="top-cat">{{item.categoryLabel}}</text>
+          <text class="top-merchant">{{item.merchant || item.note || '—'}}</text>
+        </view>
+        <text class="top-amount">{{item.amountLabel}}</text>
+      </view>
+    </view>
+  </block>
+
+</view>

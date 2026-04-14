@@ -1,0 +1,42 @@
+<view class="page">
+  <view class="header">
+    <text class="title">家庭账本</text>
+    <text class="sub">{{hasFamily ? '本月家庭总支出' : '创建或加入家庭组'}}</text>
+    <text wx:if="{{hasFamily}}" class="total">{{totalLabel}}</text>
+  </view>
+
+  <!-- 未加入家庭组 -->
+  <block wx:if="{{!hasFamily}}">
+    <view class="card join-card">
+      <text class="section-title">🏠 创建家庭组</text>
+      <input class="code-input" placeholder="家庭名称（可选）" value="{{familyName}}" bindinput="onNameInput" />
+      <button class="btn-primary" bindtap="onCreateFamily" loading="{{loading}}">创建家庭组</button>
+    </view>
+
+    <view class="or-divider"><text>或</text></view>
+
+    <view class="card join-card">
+      <text class="section-title">🔗 加入家庭组</text>
+      <input class="code-input" placeholder="输入邀请码（如 AB12CD34）" value="{{inputCode}}" bindinput="onCodeInput" maxlength="8" />
+      <button class="btn-ghost" bindtap="onJoinFamily" loading="{{loading}}">加入</button>
+    </view>
+  </block>
+
+  <!-- 已加入家庭组 -->
+  <block wx:else>
+    <view class="card member-card">
+      <view class="member-header">
+        <text class="section-title">成员本月支出</text>
+        <text class="invite-btn" bindtap="onShareInvite">邀请成员 +</text>
+      </view>
+      <view wx:for="{{members}}" wx:key="user_id" class="member-item">
+        <view class="member-avatar">
+          <image wx:if="{{item.avatar_url}}" src="{{item.avatar_url}}" class="avatar-img" />
+          <text wx:else class="avatar-placeholder">{{item.nickname[0]}}</text>
+        </view>
+        <text class="member-name">{{item.nickname}}</text>
+        <text class="member-amount">{{item.totalLabel}}</text>
+      </view>
+    </view>
+  </block>
+</view>

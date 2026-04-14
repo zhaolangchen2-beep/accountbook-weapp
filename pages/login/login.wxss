@@ -1,0 +1,79 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(160deg, #1A6B3C 0%, #2E9E5B 45%, #F0F9F4 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 48rpx 60rpx;
+}
+
+.logo-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 80rpx;
+}
+.logo-icon { font-size: 120rpx; }
+.logo-title {
+  font-size: 64rpx;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-top: 16rpx;
+  letter-spacing: 4rpx;
+}
+.logo-sub {
+  font-size: 28rpx;
+  color: rgba(255,255,255,0.8);
+  margin-top: 8rpx;
+}
+
+.feature-list {
+  background: rgba(255,255,255,0.15);
+  border-radius: 24rpx;
+  padding: 32rpx 36rpx;
+  width: 100%;
+  margin-bottom: 72rpx;
+}
+.feature-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+}
+.feature-item + .feature-item {
+  border-top: 1rpx solid rgba(255,255,255,0.2);
+}
+.feat-icon { font-size: 52rpx; margin-right: 28rpx; }
+.feat-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+.feat-desc {
+  font-size: 24rpx;
+  color: rgba(255,255,255,0.75);
+  display: block;
+  margin-top: 4rpx;
+}
+
+.btn-area { width: 100%; }
+.btn-wx {
+  width: 100%;
+  background: #FFFFFF;
+  color: #1A6B3C;
+  border-radius: 50rpx;
+  font-size: 34rpx;
+  font-weight: 700;
+  padding: 28rpx 0;
+  border: none;
+  box-shadow: 0 8rpx 24rpx rgba(0,0,0,0.12);
+}
+.btn-dev {
+  width: 100%;
+  background: transparent;
+  color: rgba(255,255,255,0.6);
+  border: 1rpx solid rgba(255,255,255,0.3);
+  border-radius: 50rpx;
+  font-size: 26rpx;
+  padding: 22rpx 0;
+  margin-top: 24rpx;
+}

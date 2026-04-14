@@ -1,0 +1,63 @@
+<view class="page">
+  <view class="nav-title">记一笔</view>
+
+  <!-- Tab 切换 -->
+  <view class="tabs">
+    <view
+      wx:for="{{[{key:'text',label:'📝 文字'},{key:'screenshot',label:'📱 支付截图'},{key:'receipt',label:'🧾 小票'}]}}"
+      wx:key="key"
+      class="tab {{tab === item.key ? 'tab-active' : ''}}"
+      bindtap="onTabChange"
+      data-tab="{{item.key}}"
+    >{{item.label}}</view>
+  </view>
+
+  <!-- 文字输入区 -->
+  <block wx:if="{{tab === 'text'}}">
+    <view class="card input-card">
+      <textarea
+        class="text-input"
+        placeholder="随便写，比如：&#10;• 跟老王吃饭 266&#10;• 超市买菜 -88&#10;• 地铁 5元"
+        value="{{inputText}}"
+        bindinput="onTextInput"
+        maxlength="200"
+        auto-height
+        focus
+      />
+    </view>
+    <view class="hint-tags">
+      <text class="hint-tag" bindtap="onTextInput" data-value="早餐 ">早餐</text>
+      <text class="hint-tag" bindtap="onTextInput" data-value="午饭 ">午饭</text>
+      <text class="hint-tag" bindtap="onTextInput" data-value="晚饭 ">晚饭</text>
+      <text class="hint-tag" bindtap="onTextInput" data-value="打车 ">打车</text>
+      <text class="hint-tag" bindtap="onTextInput" data-value="超市 ">超市</text>
+    </view>
+    <button class="btn-primary submit-btn" bindtap="onTextSubmit" loading="{{loading}}" disabled="{{loading || !inputText}}">
+      AI 解析 →
+    </button>
+  </block>
+
+  <!-- 截图 / 小票区 -->
+  <block wx:elif="{{tab === 'screenshot' || tab === 'receipt'}}">
+    <view class="card image-card" bindtap="onChooseImage">
+      <block wx:if="{{imagePath}}">
+        <image class="preview-img" src="{{imagePath}}" mode="aspectFit" />
+        <text class="change-hint">点击重新选择</text>
+      </block>
+      <block wx:else>
+        <text class="upload-icon">{{tab === 'receipt' ? '🧾' : '📱'}}</text>
+        <text class="upload-hint">{{tab === 'receipt' ? '点击拍照或从相册选择小票' : '从相册选择支付截图'}}</text>
+        <text class="upload-sub">AI 自动识别金额和商户</text>
+      </block>
+    </view>
+    <button
+      class="btn-primary submit-btn"
+      bindtap="onImageSubmit"
+      loading="{{loading}}"
+      disabled="{{loading || !imagePath}}"
+    >
+      AI 识别 →
+    </button>
+  </block>
+
+</view>

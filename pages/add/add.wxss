@@ -1,0 +1,87 @@
+.page { padding-bottom: 60rpx; background: #F5F5F5; min-height: 100vh; }
+
+.nav-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+  padding: 32rpx 36rpx 16rpx;
+}
+
+/* ── Tabs ────────────────────────────────────── */
+.tabs {
+  display: flex;
+  margin: 0 24rpx 24rpx;
+  background: #EBEBEB;
+  border-radius: 16rpx;
+  padding: 6rpx;
+}
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 0;
+  font-size: 26rpx;
+  border-radius: 12rpx;
+  color: #666;
+  transition: all 0.2s;
+}
+.tab-active {
+  background: #FFFFFF;
+  color: #1A6B3C;
+  font-weight: 600;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.1);
+}
+
+/* ── Text input ──────────────────────────────── */
+.input-card { padding: 28rpx; }
+.text-input {
+  width: 100%;
+  min-height: 200rpx;
+  font-size: 32rpx;
+  line-height: 1.6;
+  color: #1A1A1A;
+}
+
+.hint-tags {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 36rpx;
+  gap: 16rpx;
+  margin-bottom: 32rpx;
+}
+.hint-tag {
+  background: #F0F9F4;
+  color: #2E9E5B;
+  font-size: 24rpx;
+  padding: 10rpx 22rpx;
+  border-radius: 20rpx;
+}
+
+/* ── Image upload ────────────────────────────── */
+.image-card {
+  margin: 0 24rpx;
+  min-height: 340rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 3rpx dashed #C0DFD0;
+  background: #FAFFFE;
+}
+.upload-icon { font-size: 100rpx; }
+.upload-hint { font-size: 30rpx; color: #555; margin-top: 20rpx; }
+.upload-sub { font-size: 24rpx; color: #999; margin-top: 8rpx; }
+.preview-img { width: 100%; max-height: 500rpx; border-radius: 12rpx; }
+.change-hint { font-size: 24rpx; color: #999; margin-top: 16rpx; }
+
+/* ── Submit ──────────────────────────────────── */
+.submit-btn {
+  margin: 32rpx 24rpx 0;
+  background: #1A6B3C;
+  color: #fff;
+  border-radius: 50rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  padding: 28rpx 0;
+  border: none;
+}
+button[disabled].submit-btn { opacity: 0.4; }

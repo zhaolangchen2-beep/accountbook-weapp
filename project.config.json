@@ -1,0 +1,15 @@
+{
+  "appid": "your_appid_here",
+  "projectname": "accountbook",
+  "description": "AccountBook 家庭智能记账",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": false,
+    "newFeature": true,
+    "useCompilerPlugins": ["typescript"]
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.3.4"
+}
